@@ -1,9 +1,35 @@
 """
 entry_window.py
 OC_M Project Leader app — main window.
-Version: 2026.11.23_01
+Version: 2026.12.02_02
 
 ## ChangeLog
+
+2026.12.02_02: Added Help > "Show app data folder". Opens the per-user
+app folder (config, and the fallback data folder when Home_Drive is
+unavailable) in Windows Explorer - or, if it cannot be opened, shows its
+path. Needed because Python installed as a Microsoft Store/Company
+Portal package has its %LOCALAPPDATA% writes redirected into
+%LOCALAPPDATA%\\Packages\\PythonSoftwareFoundation.Python.<ver>_<id>\\
+LocalCache\\Local\\, where the files are invisible at the normal path
+(see app_paths.real_local_root()). The app icon is set in main.py.
+
+2026.12.02_01: App-folder reorganization (prep for the GitHub split).
+No grading or UI-logic change. Paths now come from app_paths.py:
+  - recent_files.json and app_settings.json moved from <app>/data/ to
+    %LOCALAPPDATA%\\oc_m_data_quality_entry\\config\\ (per-user files
+    that a new download must never overwrite). No migration.
+  - The app's data/ folder is now resources/ (template pre-load JSON and
+    dm_styles.qss; under source control). The stylesheet is loaded from
+    resources/ instead of the sibling ../styles folder. The Settings
+    menu item is relabelled "Use DM Tools style sheet" (the stored
+    setting value is unchanged, so existing preferences still work).
+  - Save/Open now start in the last folder used, remembered between
+    sessions (app_settings.json "last_dir"); on first use, in the
+    default data folder (Home_Drive under OneDrive - DOI, else
+    %LOCALAPPDATA%\\oc_m_data_quality_entry\\data\\). The Save dialog
+    now also pre-fills the current file name (or oc_m_submission.json)
+    after the first save, where it used to start blank.
 
 2026.11.23_01: The dump list and the cast list now respond to keyboard
 navigation (arrow keys, Home/End, PageUp/PageDown), not only to mouse
@@ -313,6 +339,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+import app_paths
 from depth_strip_widget import QualityLookup, ResolvedDepthPoint, ThresholdBounds
 from output_io import (
     CastEntry,
@@ -325,7 +352,7 @@ from sensor_row_widget import SensorRowContext, SensorRowWidget
 from app_settings import AppSettings, STYLE_MODE_CUSTOM, STYLE_MODE_SHARED
 from version import CURRENT_VERSION
 
-_SHARED_STYLES_PATH = Path(__file__).resolve().parent.parent / "styles" / "dm_styles.qss"
+_APP_STYLES_PATH = app_paths.resources_dir() / "dm_styles.qss"
 
 DUMP_ROLE = Qt.ItemDataRole.UserRole
 YEAR_ROLE = Qt.ItemDataRole.UserRole + 1
@@ -417,8 +444,13 @@ class OCMEntryWindow(QMainWindow):
         app_dir = Path(__file__).resolve().parent
         self._sop_path = app_dir / "docs" / "SEAN OC SOP 11 Data Quality Assignment (OC_M Creation) version 3.pdf"
         self._about_md_path = app_dir / "docs" / "about.md"
-        self._recent_files = RecentFiles(app_dir / "data" / "recent_files.json")
-        self._app_settings = AppSettings(app_dir / "data" / "app_settings.json")
+        self._recent_files = RecentFiles(app_paths.config_dir() / "recent_files.json")
+        self._app_settings = AppSettings(app_paths.config_dir() / "app_settings.json")
+
+        # Resume in the last folder used by Save/Open, if it still exists.
+        saved_dir = self._app_settings.last_dir
+        if saved_dir and os.path.isdir(saved_dir):
+            self._last_save_dir = saved_dir
 
         self._sensor_rows: dict[str, SensorRowWidget] = {}
 
@@ -617,7 +649,7 @@ class OCMEntryWindow(QMainWindow):
 
         settings_menu = menu_bar.addMenu("&Settings")
 
-        self._act_use_shared_style = QAction("Use shared style sheet (dm_tools)", self)
+        self._act_use_shared_style = QAction("Use DM Tools style sheet", self)
         self._act_use_shared_style.setCheckable(True)
         self._act_use_shared_style.triggered.connect(self._on_toggle_shared_style)
         settings_menu.addAction(self._act_use_shared_style)
@@ -640,6 +672,10 @@ class OCMEntryWindow(QMainWindow):
         act_sop.triggered.connect(self._on_open_sop)
         help_menu.addAction(act_sop)
 
+        act_data_folder = QAction("Show app data &folder", self)
+        act_data_folder.triggered.connect(self._on_show_data_folder)
+        help_menu.addAction(act_data_folder)
+
         act_about = QAction("&About", self)
         act_about.triggered.connect(self._on_show_about)
         help_menu.addAction(act_about)
@@ -647,7 +683,7 @@ class OCMEntryWindow(QMainWindow):
     def _apply_saved_style_preference(self):
         mode = self._app_settings.style_mode
         if mode == STYLE_MODE_SHARED:
-            self._set_stylesheet_from_path(_SHARED_STYLES_PATH, persist=False)
+            self._set_stylesheet_from_path(_APP_STYLES_PATH, persist=False)
             self._act_use_shared_style.setChecked(True)
         elif mode == STYLE_MODE_CUSTOM and self._app_settings.custom_style_path:
             self._set_stylesheet_from_path(Path(self._app_settings.custom_style_path), persist=False)
@@ -684,7 +720,7 @@ class OCMEntryWindow(QMainWindow):
 
     def _on_toggle_shared_style(self, checked: bool):
         if checked:
-            if self._set_stylesheet_from_path(_SHARED_STYLES_PATH, persist=True):
+            if self._set_stylesheet_from_path(_APP_STYLES_PATH, persist=True):
                 self._app_settings.set_shared()
             else:
                 self._act_use_shared_style.setChecked(False)
@@ -737,6 +773,23 @@ class OCMEntryWindow(QMainWindow):
             )
             return
         webbrowser.open(self._sop_path.as_uri())
+
+    def _on_show_data_folder(self):
+        folder = app_paths.real_local_root()
+        if not folder.is_dir():
+            QMessageBox.information(
+                self, "App data folder",
+                f"The app data folder does not exist yet:\n{folder}\n\n"
+                "It is created the first time a setting or recent file is saved."
+            )
+            return
+        try:
+            os.startfile(str(folder))  # Windows only
+        except (AttributeError, OSError):
+            QMessageBox.information(
+                self, "App data folder",
+                f"Could not open Explorer. The folder is:\n{folder}"
+            )
 
     def _on_show_about(self):
         if self._about_md_path.is_file():
@@ -1511,9 +1564,8 @@ class OCMEntryWindow(QMainWindow):
     def _on_save(self):
         if self._last_save_dir is None:
             os.makedirs(self._default_output_dir, exist_ok=True)
-            start_path = os.path.join(self._default_output_dir, "oc_m_submission.json")
-        else:
-            start_path = ""
+        start_dir = self._last_save_dir or self._default_output_dir
+        start_path = os.path.join(start_dir, self._current_filename or "oc_m_submission.json")
 
         filepath, _ = QFileDialog.getSaveFileName(
             self, "Save OC_M submission", start_path, "JSON files (*.json)"
@@ -1531,6 +1583,7 @@ class OCMEntryWindow(QMainWindow):
             return
 
         self._last_save_dir = os.path.dirname(filepath)
+        self._app_settings.set_last_dir(self._last_save_dir)
         self._current_filepath = filepath
         self._current_filename = os.path.basename(filepath)
         self._lbl_open_file.setText(f"Open file: {self._current_filename}")
@@ -1539,7 +1592,7 @@ class OCMEntryWindow(QMainWindow):
         self._run_validation_and_report()
 
     def _on_open(self):
-        start_path = self._last_save_dir or ""
+        start_path = self._last_save_dir or self._default_output_dir
         filepath, _ = QFileDialog.getOpenFileName(
             self, "Open OC_M submission", start_path, "JSON files (*.json)"
         )
@@ -1555,6 +1608,7 @@ class OCMEntryWindow(QMainWindow):
             return
 
         self._last_save_dir = os.path.dirname(filepath)
+        self._app_settings.set_last_dir(self._last_save_dir)
         self._submission = loaded
 
         self._quality_lookup = QualityLookup.from_preload_payload({

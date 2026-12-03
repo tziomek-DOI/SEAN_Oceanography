@@ -1,9 +1,17 @@
 """
 app_settings.py
 OC_M Project Leader app — small persisted application settings.
-Version: 2026.10.14_01
+Version: 2026.12.02_01
 
 ## ChangeLog
+
+2026.12.02_01: Moved out of the app folder. The settings file now lives
+in the per-user config folder (see app_paths.config_dir()), so
+downloading a new app version can never overwrite it - the caller
+(entry_window.py) passes that path in, so no logic here depends on where
+it is. Added last_dir (the last folder used by Save/Open), persisted
+alongside the other settings via set_last_dir(). A stale last_dir that no
+longer exists is the caller's to ignore.
 
 2026.10.14_01: Added show_depth_tooltips (default True) - persisted
 toggle for the depth-strip's cursor-pinned QToolTip (see
@@ -14,7 +22,7 @@ _save() alongside the existing fields, no separate file/schema.
 2026.10.08_01: Initial version. Currently holds only the stylesheet
 preference (whether to use the shared dm_tools stylesheet, or a custom
 .qss path, or neither). Modeled after recent_files.py's own restraint -
-a small local JSON file in the app's data/ folder, no timestamps or
+a small local JSON file in the user's config folder, no timestamps or
 metadata beyond what's actually needed.
 
 Default (first-ever launch, no settings file yet): no stylesheet at
@@ -31,7 +39,7 @@ from pathlib import Path
 # Mutually exclusive modes for "which stylesheet, if any, should be
 # applied." Only one is ever active at a time.
 STYLE_MODE_NONE = "none"          # no stylesheet - Qt native/OS theme
-STYLE_MODE_SHARED = "shared"      # the dm_tools shared dm_styles.qss
+STYLE_MODE_SHARED = "shared"      # the bundled resources/dm_styles.qss
 STYLE_MODE_CUSTOM = "custom"      # an arbitrary .qss file the user picked
 
 
@@ -45,6 +53,9 @@ class AppSettings:
         # the always-on behavior before this toggle existed, so existing
         # users see no behavior change until they explicitly turn it off.
         self.show_depth_tooltips: bool = data.get("show_depth_tooltips", True)
+        # Last folder used by Save/Open (2026.12.02). None until the first
+        # Save/Open; the caller checks it still exists before using it.
+        self.last_dir: str | None = data.get("last_dir")
 
     def _load(self) -> dict:
         if not self._settings_path.is_file():
@@ -66,12 +77,19 @@ class AppSettings:
                     "style_mode": self.style_mode,
                     "custom_style_path": self.custom_style_path,
                     "show_depth_tooltips": self.show_depth_tooltips,
+                    "last_dir": self.last_dir,
                 }, fh, indent=2)
         except OSError:
             # Settings persistence is a convenience, not core
             # functionality - a write failure here should never
             # interrupt the PI's actual grading workflow.
             pass
+
+    def set_last_dir(self, path: str | None):
+        if path == self.last_dir:
+            return
+        self.last_dir = path
+        self._save()
 
     def set_show_depth_tooltips(self, show: bool):
         self.show_depth_tooltips = show

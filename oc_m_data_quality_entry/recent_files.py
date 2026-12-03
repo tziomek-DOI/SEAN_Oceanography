@@ -1,10 +1,18 @@
 """
 recent_files.py
 OC_M Project Leader app — small persisted "recent files" list.
-Build: 1
+Version: 2026.12.02_01
+
+## ChangeLog
+
+2026.12.02_01: Docstring only - the file now lives in the per-user config
+folder (see app_paths.py), not the app's data/ folder. Switched from
+"Build: N" to CalVer versioning, like the other modules. (Previously
+Build 1; no logic change.)
 
 Stores up to MAX_RECENT full file paths, most-recent-first, in a small
-JSON file inside the app's data/ folder. Deliberately minimal: no
+JSON file in the per-user config folder (see app_paths.py), passed in
+by the caller. Deliberately minimal: no
 timestamps, no metadata beyond the path itself - just enough for a
 File -> Recent Files submenu to repopulate across app restarts.
 
