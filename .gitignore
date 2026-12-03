@@ -29,10 +29,9 @@ hex_metadata_updater/*.log
 libs/
 libs.zip
 .idea/
-oc_m_data_quality_entry/data/glacier_bay_ctd*
 oc_m_data_quality_entry/testikle.json
 oc_m_data_quality_entry/oc_m_submission_2025*
-oc_m_data_quality_entry/*.log
 oc_m_data_quality_entry/.idea
+oc_m_data_quality_entry/deprecated/
 *__pycache__*
 
