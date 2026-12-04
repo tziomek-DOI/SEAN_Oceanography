@@ -29,4 +29,4 @@ dump_max_length,4
 # Cast:
 cast_max_length,3
 # JSON file used to persist records:
-json_records,oc_station_metadata_form_records.json
+json_records,oc_station_metadata_records.json
