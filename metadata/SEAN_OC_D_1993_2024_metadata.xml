@@ -1,0 +1,1055 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eml:eml xmlns:eml="https://eml.ecoinformatics.org/eml-2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:stmml="http://www.xml-cml.org/schema/stmml-1.2" packageId="OC_1993_2024" xsi:schemaLocation="https://eml.ecoinformatics.org/eml-2.2.0 https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd" system="uuid">
+  <access authSystem="https://pasta.edirepository.org/authentication" order="allowFirst" scope="document" system="https://pasta.edirepository.org">
+    <allow>
+      <principal>https://github.com/tziomek-DOI/SEAN_Oceanography</principal>
+      <permission>all</permission>
+    </allow>
+    <allow>
+      <principal>public</principal>
+      <permission>read</permission>
+    </allow>
+  </access>
+  <dataset>
+    <alternateIdentifier>doi: https://doi.org/10.57830/2313140</alternateIdentifier>
+    <title>Glacier Bay Cumulative Oceanographic Monitoring Database (OC_D)</title>
+    <creator>
+      <organizationName>Southeast Alaska I&amp;M Network</organizationName>
+      <address>
+        <deliveryPoint>3100 National Park Rd.</deliveryPoint>
+        <city>Juneau</city>
+        <administrativeArea>AK</administrativeArea>
+        <postalCode>99801</postalCode>
+        <country>United States</country>
+      </address>
+      <onlineUrl>https://www.nps.gov/im/sean/monitoring.htm</onlineUrl>
+    </creator>
+    <creator>
+      <individualName>
+        <givenName>Craig</givenName>
+        <surName>Murdoch</surName>
+      </individualName>
+      <organizationName>NPS - Southeast Alaska I&amp;M Network</organizationName>
+      <electronicMailAddress>craig_murdoch@nps.gov</electronicMailAddress>
+    </creator>
+    <creator>
+      <individualName>
+        <givenName>Thomas</givenName>
+        <surName>Ziomek</surName>
+      </individualName>
+      <organizationName>NPS - Southeast Alaska I&amp;M Network</organizationName>
+      <positionName>Data Manager</positionName>
+      <electronicMailAddress>thomas_ziomek@nps.gov</electronicMailAddress>
+    </creator>
+    <associatedParty>
+      <individualName>
+        <givenName>Lewis</givenName>
+        <surName>Sharman</surName>
+      </individualName>
+      <organizationName>National Park Service</organizationName>
+      <role>PI</role>
+    </associatedParty>
+    <associatedParty>
+      <individualName>
+        <givenName>William</givenName>
+        <surName>Johnson</surName>
+      </individualName>
+      <organizationName>National Park Service</organizationName>
+      <role>Data Manager</role>
+    </associatedParty>
+    <pubDate>2025-05-19</pubDate>
+    <language>eng</language>
+    <abstract>
+      <para>The NPS Southeast Alaska Inventory and Monitoring  Network's oceanography vital sign is conducted in Glacier Bay National Park and Preserve. Vertical profiles of pressure, temperature, salinity, sigma-t, density, dissolved oxygen, photosynthetically active radiation (PAR), chlorophyll-a fluorescence, and optical backscatter (turbidity) are currently collected using a Seabird Inc. 19Plus V2 CTD and associated sensors at 22 stations.</para>
+      <para>The U.S. Geological Survey began oceanographic data collection in Glacier Bay in 1993. Once identified as a NPS Inventory and Monitoring vital sign in 2008, the program was transferred to the Southeast Alaska Network (SEAN). Eight core stations are sampled monthly from March to October and 22 stations are sampled semiannually in midwinter and midsummer. Spatial coverage includes the waters of Glacier Bay proper as well as Icy Strait near the mouth of the bay. The SEAN oceanographic monitoring program seeks to better understand 1) the seasonal, inter-annual, and long-term trends in local and regional marine dynamics and 2) spatiotemporal variation in the abundance patterns of marine organisms from primary producers to apex predators.</para>
+      <para>This dataset (deliverable OC_D) contains data from oceanographic CTDs and a suite of attached sensors. Raw readings are processed using calibration factors for each sensor, then binned into 1 meter segments and expressed in standard scientific units. Individual profiles in CNV format (deliverable OC_C) are reviewed against established data quality standards and quality assessment grades (deliverable OC_M) applied. Readings are also standardized among multiple CTDs with different sensitivities. Each record lists the protocol package that defines its content; the protocol has been updated several times over the program's history. The OC_D file is the cumulative database of all certified oceanographic data since 1993. A revised file containing the most recent observations is published annually.</para>
+    </abstract>
+    <keywordSet>
+      <keyword keywordType="theme">CTD</keyword>
+      <keyword keywordType="theme">oceanography</keyword>
+      <keyword keywordType="theme">water chemistry</keyword>
+      <keyword keywordType="theme">water temperature</keyword>
+      <keyword keywordType="theme">turbidity</keyword>
+      <keyword keywordType="theme">monitoring</keyword>
+      <keyword keywordType="theme">hydrology</keyword>
+      <keyword keywordType="theme">water</keyword>
+      <keywordThesaurus>LTER Controlled Vocabulary</keywordThesaurus>
+    </keywordSet>
+    <keywordSet>
+      <keyword keywordType="theme">Marine Hydrology</keyword>
+      <keywordThesaurus>National Park Service Theme Category Thesaurus</keywordThesaurus>
+    </keywordSet>
+    <keywordSet>
+      <keyword keywordType="theme">Ecosystem monitoring</keyword>
+      <keyword keywordType="theme">field inventory and monitoring</keyword>
+      <keyword keywordType="theme">Marine water quality</keyword>
+      <keyword keywordType="theme">ocean processes</keyword>
+      <keyword keywordType="theme">marine chemistry</keyword>
+      <keyword keywordType="theme">ocean chemistry</keyword>
+      <keyword keywordType="theme">water properties (marine)</keyword>
+      <keyword keywordType="theme">ocean characteristics</keyword>
+      <keyword keywordType="theme">ocean temperature</keyword>
+      <keyword keywordType="theme">Sea surface temperature</keyword>
+      <keyword keywordType="theme">ocean salinity</keyword>
+      <keyword keywordType="theme">water column reflectivity</keyword>
+      <keyword keywordType="theme">suspended material (water)</keyword>
+      <keyword keywordType="theme">dissolved gases</keyword>
+      <keyword keywordType="theme">oxygen content (water)</keyword>
+      <keyword keywordType="theme">Phytoplankton</keyword>
+      <keywordThesaurus>USGS Thesaurus</keywordThesaurus>
+    </keywordSet>
+    <keywordSet>
+      <keyword>Photosynthetically active radiation (PAR)</keyword>
+      <keyword>Chlorophyll fluorescence</keyword>
+      <keyword>Dissolved oxygen concentration</keyword>
+      <keyword>Salinity</keyword>
+      <keyword>Stratification</keyword>
+      <keyword>Optical backscatterance (OBS)</keyword>
+    </keywordSet>
+    <keywordSet>
+      <keyword keywordType="place">Southeast Alaska Network</keyword>
+      <keyword keywordType="place">Glacier Bay National Park and Preserve</keyword>
+      <keywordThesaurus>National Park Service Unit Name Thesaurus</keywordThesaurus>
+    </keywordSet>
+    <keywordSet>
+      <keyword keywordType="place">SEAN</keyword>
+      <keyword keywordType="place">GLBA</keyword>
+      <keywordThesaurus>National Park Service Unit Code Thesaurus</keywordThesaurus>
+    </keywordSet>
+    <additionalInfo>Data may be accessible from within the NPS network directly via database query. Contact SEAN Data Manager for details.
+
+This Data Store repository reference was first published at the close of the 2016 cruise year. Since this deliverable is cumulative, each file contains all historical data up to the point a cruise year ended. If for some reason it is essential to see cumulative files prior to the 2016 version (possibly to see data before new corrections might have been added), please contact the SEAN data manager.
+
+Starting with the 2021 release, the preamble (metadata) section of the CSV file was replaced by a separate XML metadata file, and both metadata and CSV are archived in a zip file.
+
+Copies of these data are also housed in the NOAA NCEI National Oceanographic Data Center repository.</additionalInfo>
+    <intellectualRights>This product is released to the "public domain" under U.S. Government Works No Rights Reserved (see: http://www.usa.gov/publicdomain/label/1.0/).</intellectualRights>
+    <licensed>
+      <licenseName>Public Domain</licenseName>
+    </licensed>
+    <coverage>
+      <geographicCoverage system="content unit link">
+        <geographicDescription>NPS Content Unit Link: GLBA</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-138.5863</westBoundingCoordinate>
+          <eastBoundingCoordinate>-135.3167</eastBoundingCoordinate>
+          <northBoundingCoordinate>59.4831</northBoundingCoordinate>
+          <southBoundingCoordinate>58.1591</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>Bounding coordinates for Glacier Bay National Park and Preserve.</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-138.59357583522797</westBoundingCoordinate>
+          <eastBoundingCoordinate>-135.31673234701157</eastBoundingCoordinate>
+          <northBoundingCoordinate>59.48305043578148</northBoundingCoordinate>
+          <southBoundingCoordinate>58.15911668539047</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "00"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-135.875108</westBoundingCoordinate>
+          <eastBoundingCoordinate>-135.875108</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.326735</northBoundingCoordinate>
+          <southBoundingCoordinate>58.326735</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "01"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-135.99511</westBoundingCoordinate>
+          <eastBoundingCoordinate>-135.99511</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.412562</northBoundingCoordinate>
+          <southBoundingCoordinate>58.412562</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "02"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.05178</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.05178</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.490056</northBoundingCoordinate>
+          <southBoundingCoordinate>58.490056</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "03"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.065116</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.065116</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.571715</northBoundingCoordinate>
+          <southBoundingCoordinate>58.571715</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "04"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.115113</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.115113</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.650872</northBoundingCoordinate>
+          <southBoundingCoordinate>58.650872</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "05"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.233473</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.233473</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.704199</northBoundingCoordinate>
+          <southBoundingCoordinate>58.704199</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "06"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.341762</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.341762</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.759193</northBoundingCoordinate>
+          <southBoundingCoordinate>58.759193</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "07"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.474331</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.474331</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.8111687</northBoundingCoordinate>
+          <southBoundingCoordinate>58.8111687</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "08"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.593433</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.593433</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.865018</northBoundingCoordinate>
+          <southBoundingCoordinate>58.865018</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "09"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.736769</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.736769</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.897515</northBoundingCoordinate>
+          <southBoundingCoordinate>58.897515</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "10"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.840103</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.840103</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.899179</northBoundingCoordinate>
+          <southBoundingCoordinate>58.899179</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "11"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.916778</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.916778</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.972079</northBoundingCoordinate>
+          <southBoundingCoordinate>58.972079</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "12"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-137.018446</westBoundingCoordinate>
+          <eastBoundingCoordinate>-137.018446</eastBoundingCoordinate>
+          <northBoundingCoordinate>59.033341</northBoundingCoordinate>
+          <southBoundingCoordinate>59.033341</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "13"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.113453</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.113453</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.73253</northBoundingCoordinate>
+          <southBoundingCoordinate>58.73253</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "14"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.108456</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.108456</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.79169</northBoundingCoordinate>
+          <southBoundingCoordinate>58.79169</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "16"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.093461</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.093461</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.895845</northBoundingCoordinate>
+          <southBoundingCoordinate>58.895845</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "17"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.136797</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.136797</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.975001</northBoundingCoordinate>
+          <southBoundingCoordinate>58.975001</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "18"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.18513</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.18513</eastBoundingCoordinate>
+          <northBoundingCoordinate>59.0500003</northBoundingCoordinate>
+          <southBoundingCoordinate>59.0500003</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "19"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.336789</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.336789</eastBoundingCoordinate>
+          <northBoundingCoordinate>59.07168</northBoundingCoordinate>
+          <southBoundingCoordinate>59.07168</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "20"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.370953</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.370953</eastBoundingCoordinate>
+          <northBoundingCoordinate>59.086017</northBoundingCoordinate>
+          <southBoundingCoordinate>59.086017</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "21"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-137.057739</westBoundingCoordinate>
+          <eastBoundingCoordinate>-137.057739</eastBoundingCoordinate>
+          <northBoundingCoordinate>59.047695</northBoundingCoordinate>
+          <southBoundingCoordinate>59.047695</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "24"</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.116667</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.116667</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.333333</northBoundingCoordinate>
+          <southBoundingCoordinate>58.333333</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "15"
+
+** Historical station - last sampling date 2002-03-21</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.105123</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.105123</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.815021</northBoundingCoordinate>
+          <southBoundingCoordinate>58.815021</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "22"
+
+** Historical station - last sampling date 2008-06-26</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.36543</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.36543</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.657692</northBoundingCoordinate>
+          <southBoundingCoordinate>58.657692</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <geographicCoverage>
+        <geographicDescription>GLBA oceanographic station "23"
+
+** Historical station - last sampling date 2008-06-26</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-136.506455</westBoundingCoordinate>
+          <eastBoundingCoordinate>-136.506455</eastBoundingCoordinate>
+          <northBoundingCoordinate>58.598125</northBoundingCoordinate>
+          <southBoundingCoordinate>58.598125</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <temporalCoverage>
+        <rangeOfDates>
+          <beginDate>
+            <calendarDate>1993-07-01</calendarDate>
+          </beginDate>
+          <endDate>
+            <calendarDate>2024-10-09</calendarDate>
+          </endDate>
+        </rangeOfDates>
+      </temporalCoverage>
+    </coverage>
+    <maintenance>
+      <description>
+        <para>The dataset is updated on an annual basis after the conclusion of the surveys for the season (usually October of each year), and after the CTD has been serviced and calibrated by the manufacturer. The dataset goes through rigorous quality control procedures, so once the final dataset is certified, it is unusual for further corrections to be applied. Thus, the only "updates" are typically adding a new year onto the cumulative dataset. On the NPS DataStore, a new version of the reference is created for each additional year of monitoring.</para>
+      </description>
+      <maintenanceUpdateFrequency>annually</maintenanceUpdateFrequency>
+    </maintenance>
+    <contact>
+      <individualName>
+        <givenName>Thomas</givenName>
+        <surName>Ziomek</surName>
+      </individualName>
+      <organizationName>NPS - Southeast Alaska I&amp;M Network</organizationName>
+      <positionName>Data Manager</positionName>
+      <address>
+        <deliveryPoint>3100 National Park Rd.</deliveryPoint>
+        <city>Juneau</city>
+        <administrativeArea>AK</administrativeArea>
+        <postalCode>99801</postalCode>
+        <country>United States</country>
+      </address>
+      <electronicMailAddress>thomas_ziomek@nps.gov</electronicMailAddress>
+    </contact>
+    <publisher>
+      <organizationName>National Park Service</organizationName>
+      <address>
+        <deliveryPoint>1201 Oakridge Drive, Suite 150</deliveryPoint>
+        <city>Fort Collins</city>
+        <administrativeArea>CO</administrativeArea>
+        <postalCode>80525</postalCode>
+        <country>USA</country>
+      </address>
+      <electronicMailAddress>nrss_datastore@nps.gov</electronicMailAddress>
+      <onlineUrl>http://www.nps.gov</onlineUrl>
+      <userId directory="https://ror.org/">https://ror.org/044zqqy65</userId>
+    </publisher>
+    <pubPlace>Juneau, AK, USA</pubPlace>
+    <methods>
+      <methodStep>
+        <description>
+          <para>The methods utilized in the creation of the dataset are detailed in the protocol and SOPs, found at the following URL:</para>
+          <para>https://irma.nps.gov/DataStore/Reference/Profile/2272154</para>
+        </description>
+        <instrumentation>SBE (Sea-Bird Electronics) 19plus V2 SeaCAT Profiler CTD
+Sensors: Temperature, pressure, conductivity, dissolved oxygen, fluorometer, PAR, turbidity.
+</instrumentation>
+      </methodStep>
+    </methods>
+    <project>
+      <title>NPS Southeast Alaska I&amp;M Network Oceanography Vital Sign Monitoring in Glacier Bay National Park and Preserve</title>
+      <personnel>
+        <individualName>
+          <givenName>Craig</givenName>
+          <surName>Murdoch</surName>
+        </individualName>
+        <organizationName>NPS - Southeast Alaska I&amp;M Network</organizationName>
+        <electronicMailAddress>craig_murdoch@nps.gov</electronicMailAddress>
+        <role>Project Leader (PI)</role>
+      </personnel>
+      <personnel>
+        <individualName>
+          <givenName>Thomas</givenName>
+          <surName>Ziomek</surName>
+        </individualName>
+        <organizationName>NPS - Southeast Alaska I&amp;M Network</organizationName>
+        <positionName>Data Manager</positionName>
+        <electronicMailAddress>thomas_ziomek@nps.gov</electronicMailAddress>
+        <role>Data Manager</role>
+      </personnel>
+    </project>
+    <dataTable>
+      <entityName>OC_D_1993-2024</entityName>
+      <entityDescription>Cumulative record of oceanographic observations conducted in Glacier Bay, Alaska from 1993 - 2024.</entityDescription>
+      <physical>
+        <objectName>OC_D_1993_2024.csv</objectName>
+        <size unit="byte">153919061</size>
+        <authentication method="MD5">488d1ffedfbebced6ce0d2b2be295862</authentication>
+        <dataFormat>
+          <textFormat>
+            <numHeaderLines>1</numHeaderLines>
+            <recordDelimiter>\r\n</recordDelimiter>
+            <attributeOrientation>column</attributeOrientation>
+            <simpleDelimited>
+              <fieldDelimiter>,</fieldDelimiter>
+              <quoteCharacter>"</quoteCharacter>
+            </simpleDelimited>
+          </textFormat>
+        </dataFormat>
+        <distribution>
+          <online>
+            <url>https://irma.nps.gov/DataStore/Reference/Profile/2313140</url>
+          </online>
+        </distribution>
+      </physical>
+      <attributeList>
+        <attribute>
+          <attributeName>region_name</attributeName>
+          <attributeLabel>region_name</attributeLabel>
+          <attributeDefinition>Geographical region within Glacier Bay National Park and Preserve where the observation was recorded.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>text</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>ctd</attributeName>
+          <attributeLabel>ctd</attributeLabel>
+          <attributeDefinition>CTD number, which is a simple identifier to easily distinguish between the SEAN-operated CTDs.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">integer</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <enumeratedDomain enforced="yes">
+                  <codeDefinition>
+                    <code>1</code>
+                    <definition>CTD#1 s/n 0436</definition>
+                  </codeDefinition>
+                  <codeDefinition>
+                    <code>2</code>
+                    <definition>CTD#2 s/n 0775</definition>
+                  </codeDefinition>
+                  <codeDefinition>
+                    <code>5</code>
+                    <definition>CTD#5 s/n 6353</definition>
+                  </codeDefinition>
+                  <codeDefinition>
+                    <code>6</code>
+                    <definition>CTD#6 s/n 7818</definition>
+                  </codeDefinition>
+                  <codeDefinition>
+                    <code>7</code>
+                    <definition>CTD#7 s/n 8219</definition>
+                  </codeDefinition>
+                  <codeDefinition>
+                    <code>8</code>
+                    <definition>CTD#8 s/n 8228</definition>
+                  </codeDefinition>
+                </enumeratedDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>observer</attributeName>
+          <attributeLabel>observer</attributeLabel>
+          <attributeDefinition>Last name of the person who performed the cast for a particular observation.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>text</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>dump</attributeName>
+          <attributeLabel>dump</attributeLabel>
+          <attributeDefinition>Data dump number - a sequential number that is incremented each time any CTD memory is cleared. It tracks distinct uses of the CTD to gather a set of consecutive casts.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>text</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>cast</attributeName>
+          <attributeLabel>cast</attributeLabel>
+          <attributeDefinition>Sequential cast number within a particular data dump. Stored as strings in the database.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>text</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>station</attributeName>
+          <attributeLabel>station</attributeLabel>
+          <attributeDefinition>Identification number for a unique sampling location. Stored as a string in the database. Will be a zero-padded two digit number.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>text</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>depth</attributeName>
+          <attributeLabel>depth</attributeLabel>
+          <attributeDefinition>Depth of this bin in meters, expressed as a positive integer. The first bin is labeled as meter zero. NOTE: sampling mechanics sometimes prevent the first meter (or more) from being recorded. In such cases the missing surface bins are imputed by replicating the readings of the first valid bin up through bin 0 (provided there is a valid bin within 4 m of the surface). A comment explaining this is included on every imputed row. If no valid bin is present for a cast within the first 4 m, no rows are generated and the missing bins in OC_C remain missing in OC_D.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">integer</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>meter</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>integer</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>vessel</attributeName>
+          <attributeLabel>vessel</attributeLabel>
+          <attributeDefinition>Name of the vessel used to conduct the survey.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>text</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>latitude</attributeName>
+          <attributeLabel>latitude</attributeLabel>
+          <attributeDefinition>Decimal latitude in WGS84 datum.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>degree</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>longitude</attributeName>
+          <attributeLabel>longitude</attributeLabel>
+          <attributeDefinition>Decimal longitude using the WGS84 datum.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>degree</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>date_gmt</attributeName>
+          <attributeLabel>date_gmt</attributeLabel>
+          <attributeDefinition>Date the cast was taken; in the GMT time zone.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">dateTime</storageType>
+          <measurementScale>
+            <dateTime>
+              <formatString>YYYY-MM-DD</formatString>
+            </dateTime>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>time_gmt</attributeName>
+          <attributeLabel>time_gmt</attributeLabel>
+          <attributeDefinition>Time cast was initiated, in Greenwich Mean Time.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">dateTime</storageType>
+          <measurementScale>
+            <dateTime>
+              <formatString>hh:mm:ss.sss</formatString>
+            </dateTime>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>fathometer_depth</attributeName>
+          <attributeLabel>fathometer_depth</attributeLabel>
+          <attributeDefinition>Depth to the sea floor for this station in meters, expressed as a positive integer.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">integer</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>meter</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>integer</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>target_depth</attributeName>
+          <attributeLabel>target_depth</attributeLabel>
+          <attributeDefinition>The known depth at a particular station. This informs the field crew on how deep to lower the CTD.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">integer</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>meter</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>integer</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>pressure</attributeName>
+          <attributeLabel>pressure</attributeLabel>
+          <attributeDefinition>Pressure in decibars.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>decibar</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>temperature</attributeName>
+          <attributeLabel>temperature</attributeLabel>
+          <attributeDefinition>Water temperature in degrees Celsius [ITS-90]</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>celsius</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>conductivity</attributeName>
+          <attributeLabel>conductivity</attributeLabel>
+          <attributeDefinition>Conductivity in Siemens per meter.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>siemensPerMeter</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>salinity</attributeName>
+          <attributeLabel>salinity</attributeLabel>
+          <attributeDefinition>Salinity in practical salinity units.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <customUnit>Practical Salinity Units (PSU)</customUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>sigma_t</attributeName>
+          <attributeLabel>sigma_t</attributeLabel>
+          <attributeDefinition>Density differential in kg/m³.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>kilogramPerMeterCubed</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>fluorescence</attributeName>
+          <attributeLabel>fluorescence</attributeLabel>
+          <attributeDefinition>Fluorescence, proxy for chlorophyll-a.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>milligramPerMeterCubed</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>obs</attributeName>
+          <attributeLabel>obs</attributeLabel>
+          <attributeDefinition>Turbidity detected by OBS backscatter sensor.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <customUnit>NTU</customUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>oxygen</attributeName>
+          <attributeLabel>oxygen</attributeLabel>
+          <attributeDefinition>Dissolved oxygen content. Negative values may appear when CTD is used without the DO sensor securely connected.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>milliliterPerLiter</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>par</attributeName>
+          <attributeLabel>par</attributeLabel>
+          <attributeDefinition>Photosynthetically active radiation.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <customUnit>microEinsteins/m^2*sec</customUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>sbe_data_flag</attributeName>
+          <attributeLabel>sbe_data_flag</attributeLabel>
+          <attributeDefinition>Indicates bins with suspect data due to pressure slowdown or reversal as the cast progresses. A nonzero value indicates suspect data, which is excluded from the database. In practice, this column is always 0 since input with other values is always rejected as the database is updated. It is kept here to maintain consistency with OC_C attributes.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <customUnit>unitless</customUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>data_quality</attributeName>
+          <attributeLabel>data_quality</attributeLabel>
+          <attributeDefinition>Indicator of the quality of the observation, for determining whether to include it in analyses. The Ocean Data View coding system is observed. This is not recorded in the database during OC_D loading. Instead, it is entered upon subsequent certification of deliverable OC_M: Data Quality. 0 = good, 1 = unknown, 4 = questionable, 8 = bad. The DATA_QUALITY_COMMENT explains why a row is flagged 4 or 8. (See the OC_M entry for detailed explanation of quality codes.)</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">integer</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <enumeratedDomain enforced="yes">
+                  <codeDefinition>
+                    <code>0</code>
+                    <definition>Good</definition>
+                  </codeDefinition>
+                  <codeDefinition>
+                    <code>1</code>
+                    <definition>Unknown</definition>
+                  </codeDefinition>
+                  <codeDefinition>
+                    <code>4</code>
+                    <definition>Questionable</definition>
+                  </codeDefinition>
+                  <codeDefinition>
+                    <code>8</code>
+                    <definition>Bad</definition>
+                  </codeDefinition>
+                </enumeratedDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>data_quality_comment</attributeName>
+          <attributeLabel>data_quality_comment</attributeLabel>
+          <attributeDefinition>Explanation of why data quality was not considered “good.” The source for this attribute is the certified OC_M spreadsheet product for the particular year.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>text</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>comments</attributeName>
+          <attributeLabel>comments</attributeLabel>
+          <attributeDefinition>Recorded comments regarding circumstances of this particular cast.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>text</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>time_stamp</attributeName>
+          <attributeLabel>time_stamp</attributeLabel>
+          <attributeDefinition>The date and time this row was most recently inserted or updated in the table. It is used for auditing purposes.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">dateTime</storageType>
+          <measurementScale>
+            <dateTime>
+              <formatString>YYYY-MM-DD hh:mm:ss.sss</formatString>
+            </dateTime>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>protocol_id</attributeName>
+          <attributeLabel>protocol_id</attributeLabel>
+          <attributeDefinition>The formal version of the protocol under which this row was created in the database.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>text</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>userid</attributeName>
+          <attributeLabel>userid</attributeLabel>
+          <attributeDefinition>The login name used to authorize the process that created/updated this row in the cumulative database. It is restricted to those userids stored in the database table called tbl_submitter. It is used for auditing purposes.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>text</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>Submission_number</attributeName>
+          <attributeLabel>Submission_number</attributeLabel>
+          <attributeDefinition>The submission number used to transmit to the network the files from which this particular row came. It is used for several data management purposes, including auditing.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">integer</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <customUnit>unitless</customUnit>
+              </unit>
+              <numericDomain>
+                <numberType>integer</numberType>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>cruise_year</attributeName>
+          <attributeLabel>cruise_year</attributeLabel>
+          <attributeDefinition>Cruises are aggregated by year defined as the period December through November. For example, casts made in December 2008 and those from April 2009 are all in cruise year 2009. Casts made in October 2008 are in cruise year 2008. Cruise year is derived from DATE_GMT. In more recent years, the cruise year has spanned January - October.</attributeDefinition>
+          <storageType typeSystem="XML Schema Datatypes">string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>text</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+      </attributeList>
+      <caseSensitive>no</caseSensitive>
+      <numberOfRecords>574124</numberOfRecords>
+    </dataTable>
+  </dataset>
+  <additionalMetadata>
+    <metadata>
+      <unitList>
+        <unit id="Practical Salinity Units (PSU)" name="Practical Salinity Units (PSU)">
+          <description>See Sea-Bird Electronics application note 14 (1978 Practical Salinity Scale), https://www.seabird.com/quick.search-quick.search.jsa?keywords=practical+salinity</description>
+        </unit>
+        <unit id="NTU" name="NTU">
+          <description>Nephelometric Turbidity Units</description>
+        </unit>
+        <unit id="microEinsteins/m^2*sec" name="microEinsteins/m^2*sec"/>
+        <unit id="unitless" name="unitless"/>
+      </unitList>
+    </metadata>
+  </additionalMetadata>
+  <additionalMetadata>
+    <metadata>
+      <emlEditor>
+        <app>ezEML</app>
+        <release>2023.05.07</release>
+      </emlEditor>
+    </metadata>
+  </additionalMetadata>
+  <additionalMetadata id="agencyOriginated">
+    <metadata>
+      <agencyOriginated>
+        <agency>NPS</agency>
+        <byOrForNPS>TRUE</byOrForNPS>
+      </agencyOriginated>
+    </metadata>
+  </additionalMetadata>
+  <additionalMetadata id="emlEditor">
+    <metadata>
+      <emlEditor>
+        <app>EMLeditor</app>
+        <release>0.1.6</release>
+      </emlEditor>
+    </metadata>
+  </additionalMetadata>
+  <additionalMetadata id="CUI">
+    <metadata>
+      <CUI>PUBLIC</CUI>
+    </metadata>
+  </additionalMetadata>
+</eml:eml>

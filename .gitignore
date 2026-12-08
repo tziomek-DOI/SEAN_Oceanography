@@ -41,4 +41,6 @@ oc_m_data_quality_entry/oc_m_submission_2025*
 oc_m_data_quality_entry/.idea
 oc_m_data_quality_entry/deprecated/
 *__pycache__*
+metadata/precision_map_oc.csv
+styles/styles_tmp.qss
 
