@@ -1,0 +1,40 @@
+# OC Station Metadata Form - settings
+# Do not remove the parameter,value header line below.
+# Do not remove the # on lines used for comments.
+# Changes made with Settings > Edit Config take effect at once (GPS settings: the next time you click Connect GPS).
+# A value that cannot be used is replaced by its default and reported when the app starts.
+# Lists are written with semicolons, for example 4800;9600;115200
+#
+# NOTE: the field LENGTH limits (cruise, vessel, observer, comments, cast, station, dump, CTD) are NOT here any
+# more. They have to match the OC database, so they are fixed in the program.
+parameter,value
+# Latitude field validation (decimal degrees, north positive):
+latitude_min,58.0
+latitude_max,60.0
+# Number of decimal places kept for latitude:
+latitude_decimal_places,6
+# Longitude field validation (decimal degrees, west negative):
+longitude_min,-137.0
+longitude_max,-134.0
+# Number of decimal places kept for longitude:
+longitude_decimal_places,6
+# File name (no folder) of the default records file in the data folder:
+json_records,oc_station_metadata_records.json
+# CTD numbers offered in the CTD# dropdown (one character each):
+ctd_values,7;8
+# GPS baud rate selected when the app starts (the dropdown remembers the last choice you make):
+gps_baud_default,4800
+# Baud rates offered in the GPS baud dropdown. 'Auto' tries them in this order. Any rate can also be typed with 'Other...':
+gps_baud_rates,4800;9600;38400;115200
+# Auto: seconds to listen at each baud rate before trying the next:
+gps_probe_seconds,4
+# Fixed baud rate: seconds to wait for the first NMEA data before giving up:
+gps_nmea_timeout_s,5
+# Seconds without a position fix (or without any data) before the status says the fix was lost:
+gps_lost_seconds,10
+# 'Get Current Coordinates' refuses a GPS position older than this many seconds:
+gps_button_max_age_s,5
+# Submit warns when coordinates taken from the GPS are older than this many seconds:
+position_max_age_s,60
+# 1 = a GPS sentence must have a correct checksum to count as NMEA (recommended), 0 = also accept sentences without one:
+gps_require_checksum,1
